@@ -42,53 +42,32 @@
         height: 297mm;
         margin: 18px auto;
         background: var(--white);
-        padding: 7mm 5mm;
+        padding: 7mm;
         box-shadow: var(--shadow);
         border-radius: 24px;
         display: flex;
         flex-direction: column;
-        justify-content: space-between;
-        gap: 4mm;
+        gap: 2mm;
       }
-      .sheet::before,
-      .sheet::after,
       .corner-accent {
         position: absolute;
         inset: 0;
+        width: 100%;
+        height: 100%;
         z-index: -1;
         border-radius: inherit;
         pointer-events: none;
-      }
-      .sheet::before {
-        content: "";
-        background: #f5fbfe;
-        opacity: 1;
-        clip-path: polygon(68% 0%, 100% 0%, 100% 54%);
-      }
-      .corner-accent {
-        background: #e8f7fc;
-        opacity: 0.5;
-        clip-path: polygon(87% 0%, 100% 0%, 100% 21.9375%);
-      }
-      .sheet::after {
-        content: "";
-        background: #e6edf1;
-        opacity: 0.2;
-        clip-path: polygon(0% 58%, 18% 100%, 0% 100%);
       }
       .header,
       .qr-section {
         display: grid;
         grid-template-columns: 80mm minmax(0, 1fr);
-        column-gap: 10mm;
+        column-gap: 7mm;
         align-items: center;
         border-bottom: 1.2px solid var(--line);
       }
       .header {
-        padding-bottom: 3.2mm;
-      }
-      .qr-section {
-        padding: 2.8mm 0 3.5mm;
+        padding-bottom: 1.5mm;
       }
       .logo-frame,
       .qr-box {
@@ -97,24 +76,18 @@
         place-items: center;
       }
       .logo-frame {
-        height: 44mm;
+        height: 40mm;
+        grid-template-rows: minmax(0, 1fr);
       }
       .logo {
         /* The square asset includes its own clear space around the mark. */
         display: block;
         width: auto;
         max-width: 100%;
-        height: 100%;
+        height: 44mm;
         min-height: 0;
         object-fit: contain;
         transform: scale(1.16);
-      }
-      .company-name {
-        margin: 0 0 2mm;
-        color: var(--navy);
-        font-size: 17px;
-        font-weight: 600;
-        line-height: 1.25;
       }
       .title {
         margin: 0;
@@ -130,18 +103,20 @@
         font-size: 14px;
         line-height: 1.45;
       }
-      .rules-grid {
+      .rules-grid,
+      .fines-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        grid-auto-rows: 30mm;
-        gap: 3.6mm;
+        grid-auto-rows: minmax(25.5mm, auto);
+        gap: 2mm 3mm;
       }
-      .rule-card {
+      .rule-card,
+      .fine-card {
         display: grid;
-        grid-template-columns: 48px minmax(0, 1fr);
-        column-gap: 16px;
+        grid-template-columns: 56px minmax(0, 1fr);
+        column-gap: 12px;
         align-items: center;
-        padding: 2mm 4mm;
+        padding: 1.5mm 3mm;
         background: var(--white);
         border: 1px solid var(--line);
         border-radius: 18px;
@@ -167,6 +142,33 @@
         font-size: 12px;
         color: var(--text-soft);
         line-height: 1.25;
+      }
+      .fines-title {
+        margin: 0 0 1.5mm;
+        color: var(--navy);
+        font-size: 22px;
+        line-height: 1.1;
+      }
+      .fines-grid {
+        grid-auto-rows: minmax(21mm, auto);
+      }
+      .fine-card {
+        grid-template-columns: 44px minmax(0, 1fr) max-content;
+        padding-block: 1mm;
+        border-radius: 15px;
+      }
+      .fine-card .rule-text {
+        gap: 1px;
+      }
+      .fine-card .rule-main {
+        margin: 0;
+        font-size: 16px;
+      }
+      .fine-amount {
+        font-size: 20px;
+        font-weight: 700;
+        color: #a23e42;
+        white-space: nowrap;
       }
       .qr-box {
         aspect-ratio: 1;
@@ -232,7 +234,7 @@
         grid-template-columns: repeat(3, max-content);
         justify-content: center;
         column-gap: 8mm;
-        margin-top: 3mm;
+        margin-top: 1.5mm;
       }
       .contact-label {
         display: flex;
@@ -385,21 +387,37 @@
           grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
           column-gap: 24px;
         }
-        .rules-grid {
+        .qr-section {
+          padding-bottom: 12px;
+        }
+        .rules-grid,
+        .fines-grid {
           grid-auto-rows: auto;
           gap: 12px;
         }
         .rule-card {
-          grid-template-columns: 44px minmax(0, 1fr);
-          column-gap: 14px;
-          /* Keep the original text width as the cards reflow. */
-          padding-inline: calc(4mm - 4px);
+          grid-template-columns: 52px minmax(0, 1fr);
+          column-gap: 10px;
+          padding: 10px 9px;
+        }
+        .fine-card {
+          column-gap: 8px;
+          padding: 8px 9px;
+        }
+        .fines-title {
+          margin-bottom: 10px;
         }
         .languages {
           max-width: none;
         }
       }
 
+      @media screen and (max-width: 700px) {
+        .rules-grid,
+        .fines-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
       @media screen and (max-width: 600px) {
         body {
           padding: 10px 10px 106px;
@@ -423,11 +441,15 @@
         .title {
           font-size: 32px;
         }
-        .rules-grid {
-          grid-template-columns: minmax(0, 1fr);
+        .logo {
+          height: 100%;
         }
         .rule-card {
           padding: 14px 10px;
+        }
+        .rule-main,
+        .rule-translation {
+          text-wrap: balance;
         }
         .qr-box {
           width: min(100%, 320px);
@@ -446,6 +468,7 @@
         .contact-list {
           grid-template-columns: 1fr;
           row-gap: 12px;
+          margin-top: 3mm;
         }
         .poster-controls {
           right: max(12px, env(safe-area-inset-right));
@@ -468,7 +491,7 @@
         }
       }
       @page {
-        size: A4;
+        size: A4 portrait;
         margin: 0;
       }
       @media print {
@@ -476,6 +499,8 @@
           background: var(--white);
         }
         .sheet {
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
           margin: 0;
           box-shadow: none;
           border-radius: 0;
@@ -488,7 +513,11 @@
   </head>
   <body>
     <main class="sheet">
-      <span class="corner-accent" aria-hidden="true"></span>
+      <svg class="corner-accent" viewBox="0 0 210 297" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#f5fbfe" d="M140 0H210V160Z M0 171V297H55Z" />
+        <path fill="#edf8fd" d="M163 0H210V107Z M0 215V297H36Z" />
+        <path fill="#e2f4fc" d="M186 0H210V55Z M0 256V297H18Z" />
+      </svg>
       <header class="header">
         <div class="logo-frame">
           <img
@@ -498,7 +527,6 @@
           />
         </div>
         <div class="header-copy">
-          <p class="company-name">International Expats Houses</p>
           <h1 class="title" data-i18n="title">House Rules</h1>
           <p class="subtitle" data-i18n="subtitle">
             Please follow the main house rules below. Scan the QR code to read the
@@ -509,7 +537,7 @@
       <section class="rules-grid" aria-label="Main house rules">
         <div class="rule-card">
           <span class="icon">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-label="no-smoking"><rect width="80" height="80" rx="26" fill="#FDE9EE"/>
+            <svg id="smoking-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-label="no-smoking"><rect width="80" height="80" rx="26" fill="#FDE9EE"/>
               <g transform="translate(40 40) scale(0.706068789) translate(-40.000000 -40.333333)"><g transform="scale(0.141346727143) translate(-21 -15)"><g fill="none" stroke="#D73B40" stroke-linecap="round" stroke-linejoin="round" stroke-width="37.0739579"><rect x="105.500" y="278.000" width="365.000" height="78.500" rx="22.000"/><path d="M201.500 278.000V356.500"/><path d="M376.000 105.500C312.500 164.000 439.000 177.500 366.500 234.000M444.000 105.500C380.500 164.000 507.000 177.500 434.500 234.000" transform="translate(0 -10)"/><circle cx="411.000" cy="413.500" r="91.500" fill="#FDE9EE"/><path d="M346.300 348.800L475.700 478.200"/></g></g>
             </g></svg>
           </span>
@@ -601,7 +629,7 @@
 
         <div class="rule-card">
           <span class="icon">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-label="Sort waste">
+            <svg id="waste-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-label="Sort waste">
               <title>Sort waste</title>
               <rect width="80" height="80" rx="26" fill="#F0F0F0"/>
               <g fill="none" stroke="#57707D" stroke-width="3.850" stroke-linecap="round" stroke-linejoin="round"><path d="M25.050 30.450H54.750M32.950 30.200V27.550Q33.800 23.400 37.350 23.250H42.150Q46.350 23.400 46.500 27.900V30.200M26.800 30.350L29.200 53.450Q29.600 56.800 33.550 56.900H45.800Q50.300 56.800 50.400 53.350L52.800 31.300M36.050 38.250V47.250M43.550 38.250V47.250"/></g>
@@ -644,6 +672,73 @@
             <span class="rule-translation" data-i18n="emergency_sk"
               >SK: V prípade núdze volajte 112</span
             >
+          </div>
+        </div>
+      </section>
+
+      <section class="fines" aria-labelledby="fines-title">
+        <h2 class="fines-title" id="fines-title" data-i18n="finesTitle">Fines</h2>
+        <div class="fines-grid">
+          <div class="fine-card">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 80 80">
+                <rect width="80" height="80" rx="26" fill="#FEF5E5" />
+                <g fill="none" stroke="#C3832F" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M37 39a13 13 0 1 1 8 8L34 58H22V47Z" />
+                  <circle cx="52" cy="28" r="3" />
+                  <path d="M30 58v-8h-8" />
+                </g>
+              </svg>
+            </span>
+            <div class="rule-text">
+              <span class="rule-main" data-i18n="keysFine">Lost keys</span>
+              <span class="rule-translation" data-i18n="keysFine_ro">RO: Chei pierdute</span>
+              <span class="rule-translation" data-i18n="keysFine_pl">PL: Zgubione klucze</span>
+              <span class="rule-translation" data-i18n="keysFine_sk">SK: Stratené kľúče</span>
+            </div>
+            <strong class="fine-amount">€100</strong>
+          </div>
+          <div class="fine-card">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 80 80"><use href="#smoking-icon" /></svg>
+            </span>
+            <div class="rule-text">
+              <span class="rule-main" data-i18n="smokingFine">Smoking inside</span>
+              <span class="rule-translation" data-i18n="smokingFine_ro">RO: Fumatul în interior</span>
+              <span class="rule-translation" data-i18n="smokingFine_pl">PL: Palenie wewnątrz</span>
+              <span class="rule-translation" data-i18n="smokingFine_sk">SK: Fajčenie vo vnútri</span>
+            </div>
+            <strong class="fine-amount">€325</strong>
+          </div>
+          <div class="fine-card">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 80 80"><use href="#waste-icon" /></svg>
+            </span>
+            <div class="rule-text">
+              <span class="rule-main" data-i18n="wasteFine">Waste removal</span>
+              <span class="rule-translation" data-i18n="wasteFine_ro">RO: Evacuarea deșeurilor</span>
+              <span class="rule-translation" data-i18n="wasteFine_pl">PL: Wywóz odpadów</span>
+              <span class="rule-translation" data-i18n="wasteFine_sk">SK: Odvoz odpadu</span>
+            </div>
+            <strong class="fine-amount">€300</strong>
+          </div>
+          <div class="fine-card">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 80 80">
+                <rect width="80" height="80" rx="26" fill="#E4F8FD" />
+                <g fill="none" stroke="#006D95" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M36 40V22a4 4 0 0 1 8 0v18M24 54a16 14 0 0 1 32 0" />
+                  <rect x="20" y="54" width="40" height="7" rx="3" />
+                </g>
+              </svg>
+            </span>
+            <div class="rule-text">
+              <span class="rule-main" data-i18n="drainFine">Drain unblocking</span>
+              <span class="rule-translation" data-i18n="drainFine_ro">RO: Desfundarea scurgerii</span>
+              <span class="rule-translation" data-i18n="drainFine_pl">PL: Udrażnianie odpływu</span>
+              <span class="rule-translation" data-i18n="drainFine_sk">SK: Čistenie odtoku</span>
+            </div>
+            <strong class="fine-amount">€250</strong>
           </div>
         </div>
       </section>
@@ -758,7 +853,7 @@
               </svg>
               <span data-i18n="phoneLabel">Phone</span>
             </span>
-            <span class="contact-value">+31 6 1539 7067</span>
+            <span class="contact-value">+31851200070</span>
           </div>
           <div class="contact-item">
             <span class="contact-label">
@@ -789,6 +884,21 @@
       </button>
     </div>
     <script>
+      const fineTranslations = {
+        keysFine_ro: "RO: Chei pierdute",
+        keysFine_pl: "PL: Zgubione klucze",
+        keysFine_sk: "SK: Stratené kľúče",
+        smokingFine_ro: "RO: Fumatul în interior",
+        smokingFine_pl: "PL: Palenie wewnątrz",
+        smokingFine_sk: "SK: Fajčenie vo vnútri",
+        wasteFine_ro: "RO: Evacuarea deșeurilor",
+        wasteFine_pl: "PL: Wywóz odpadów",
+        wasteFine_sk: "SK: Odvoz odpadu",
+        drainFine_ro: "RO: Desfundarea scurgerii",
+        drainFine_pl: "PL: Udrażnianie odpływu",
+        drainFine_sk: "SK: Čistenie odtoku",
+      };
+
       const POSTER_TRANSLATIONS = {
         en: {
           title: "House Rules",
@@ -818,6 +928,12 @@
           emergency_pl: "PL: W nagłym wypadku dzwoń 112",
           emergency_ro: "RO: Urgență: sunați la 112",
           emergency_uk: "UA: У разі небезпеки телефонуйте 112",
+          finesTitle: "Fines",
+          keysFine: "Lost keys",
+          smokingFine: "Smoking inside",
+          wasteFine: "Waste removal",
+          drainFine: "Drain unblocking",
+          ...fineTranslations,
           scanTitle: "Scan to read the full house rules",
           scanText:
             "The website opens directly with the complete rules. Choose your language at the top of the page.",
@@ -857,6 +973,12 @@
           emergency_pl: "PL: W nagłym wypadku dzwoń 112",
           emergency_ro: "RO: Urgență: sunați la 112",
           emergency_uk: "UA: У разі небезпеки телефонуйте 112",
+          finesTitle: "Boetes",
+          keysFine: "Verloren sleutels",
+          smokingFine: "Binnen roken",
+          wasteFine: "Afvalverwijdering",
+          drainFine: "Afvoer ontstoppen",
+          ...fineTranslations,
           scanTitle: "Scan voor de volledige huisregels",
           scanText:
             "De website opent direct met alle regels. Kies bovenaan de pagina uw taal.",

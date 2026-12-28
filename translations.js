@@ -91,7 +91,7 @@ const BASE = {
       {
         title: "Smoking inside",
         text: "First violation: warning",
-        penalty: "Second violation: €150.00",
+        penalty: "Second violation: €325.00",
       },
       {
         title: "Late payment after 7 days",
@@ -113,7 +113,8 @@ const BASE = {
         text: "If extra work is required",
         penalty: "€300.00",
       },
-      { title: "Lost keys", text: "Per missing key", penalty: "€25.00" },
+      { title: "Lost keys", text: "Per missing key", penalty: "€100.00" },
+      { title: "Drain unblocking", text: "Clearing a blocked drain", penalty: "€250.00" },
     ],
     emergency: [
       {
@@ -584,12 +585,13 @@ const TRANSLATIONS = {
     { title: "Restafval", text: "Alleen restafval" },
   ],
   fines: [
-    { title: "Binnen roken", text: "Eerste overtreding: waarschuwing", penalty: "Tweede overtreding: €150,00" },
+    { title: "Binnen roken", text: "Eerste overtreding: waarschuwing", penalty: "Tweede overtreding: €325,00" },
     { title: "Betaling 7 dagen te laat", text: "Extra kosten", penalty: "5% van het huurbedrag" },
     { title: "Betaling 14 dagen te laat", text: "Extra kosten", penalty: "10% van het huurbedrag" },
     { title: "Afval buiten", text: "Eerste overtreding: waarschuwing", penalty: "Tweede overtreding: €150,00" },
     { title: "Extra schoonmaak of afvalverwijdering", text: "Wanneer extra werkzaamheden nodig zijn", penalty: "€300,00" },
-    { title: "Verloren sleutels", text: "Per ontbrekende sleutel", penalty: "€25,00" },
+    { title: "Verloren sleutels", text: "Per ontbrekende sleutel", penalty: "€100,00" },
+    { title: "Afvoer ontstoppen", text: "Een verstopping in de afvoer verhelpen", penalty: "€250,00" },
   ],
   emergency: [
     {
@@ -701,12 +703,13 @@ const TRANSLATIONS = {
     { title: "Restmüll", text: "Nur Restmüll" },
   ],
   fines: [
-    { title: "Rauchen in der Unterkunft", text: "Erster Verstoß: Verwarnung", penalty: "Zweiter Verstoß: 150,00 €" },
+    { title: "Rauchen in der Unterkunft", text: "Erster Verstoß: Verwarnung", penalty: "Zweiter Verstoß: 325,00 €" },
     { title: "Zahlung 7 Tage überfällig", text: "Zusätzliche Gebühr", penalty: "5 % des Mietbetrags" },
     { title: "Zahlung 14 Tage überfällig", text: "Zusätzliche Gebühr", penalty: "10 % des Mietbetrags" },
     { title: "Abfall im Außenbereich", text: "Erster Verstoß: Verwarnung", penalty: "Zweiter Verstoß: 150,00 €" },
     { title: "Zusätzliche Reinigung oder Abfallentsorgung", text: "Wenn zusätzliche Arbeiten erforderlich sind", penalty: "300,00 €" },
-    { title: "Verlorene Schlüssel", text: "Pro fehlendem Schlüssel", penalty: "25,00 €" },
+    { title: "Verlorene Schlüssel", text: "Pro fehlendem Schlüssel", penalty: "100,00 €" },
+    { title: "Abflussreinigung", text: "Beseitigung einer Verstopfung", penalty: "250,00 €" },
   ],
   emergency: [
     {
@@ -787,7 +790,7 @@ Object.assign(TRANSLATIONS.pl, {
     {
       title: "Palenie wewnątrz",
       text: "Pierwsze naruszenie: ostrzeżenie",
-      penalty: "Drugie naruszenie: €150.00",
+      penalty: "Drugie naruszenie: €325.00",
     },
     {
       title: "Płatność opóźniona o 7 dni",
@@ -812,7 +815,12 @@ Object.assign(TRANSLATIONS.pl, {
     {
       title: "Zgubione klucze",
       text: "Za każdy brakujący klucz",
-      penalty: "€25.00",
+      penalty: "€100.00",
+    },
+    {
+      title: "Udrażnianie odpływu",
+      text: "Usunięcie zatoru w odpływie",
+      penalty: "€250.00",
     },
   ],
   emergency: [
@@ -890,7 +898,7 @@ Object.assign(TRANSLATIONS.ro, {
     {
       title: "Fumat în interior",
       text: "Prima abatere: avertisment",
-      penalty: "A doua abatere: €150.00",
+      penalty: "A doua abatere: €325.00",
     },
     {
       title: "Plată întârziată după 7 zile",
@@ -915,7 +923,12 @@ Object.assign(TRANSLATIONS.ro, {
     {
       title: "Chei pierdute",
       text: "Pentru fiecare cheie lipsă",
-      penalty: "€25.00",
+      penalty: "€100.00",
+    },
+    {
+      title: "Desfundarea scurgerii",
+      text: "Îndepărtarea unui blocaj din conducta de scurgere",
+      penalty: "€250.00",
     },
   ],
   emergency: [
@@ -993,7 +1006,7 @@ Object.assign(TRANSLATIONS.uk, {
     {
       title: "Куріння всередині",
       text: "Перше порушення: попередження",
-      penalty: "Друге порушення: €150.00",
+      penalty: "Друге порушення: €325.00",
     },
     {
       title: "Прострочення оплати після 7 днів",
@@ -1018,7 +1031,12 @@ Object.assign(TRANSLATIONS.uk, {
     {
       title: "Втрачені ключі",
       text: "За кожен втрачений ключ",
-      penalty: "€25.00",
+      penalty: "€100.00",
+    },
+    {
+      title: "Прочищення каналізації",
+      text: "Усунення засмічення у зливній трубі",
+      penalty: "€250.00",
     },
   ],
   emergency: [
@@ -1096,7 +1114,7 @@ Object.assign(TRANSLATIONS.lt, {
     {
       title: "Rūkymas viduje",
       text: "Pirmas pažeidimas: įspėjimas",
-      penalty: "Antras pažeidimas: €150.00",
+      penalty: "Antras pažeidimas: €325.00",
     },
     {
       title: "Vėlavimas mokėti po 7 dienų",
@@ -1121,7 +1139,12 @@ Object.assign(TRANSLATIONS.lt, {
     {
       title: "Pamesti raktai",
       text: "Už kiekvieną trūkstamą raktą",
-      penalty: "€25.00",
+      penalty: "€100.00",
+    },
+    {
+      title: "Nuotekų vamzdžių atkimšimas",
+      text: "Kamščio pašalinimas iš nuotekų vamzdžio",
+      penalty: "€250.00",
     },
   ],
   emergency: [
@@ -1199,7 +1222,7 @@ Object.assign(TRANSLATIONS.sk, {
     {
       title: "Fajčenie vo vnútri",
       text: "Prvé porušenie: upozornenie",
-      penalty: "Druhé porušenie: €150.00",
+      penalty: "Druhé porušenie: €325.00",
     },
     {
       title: "Oneskorená platba po 7 dňoch",
@@ -1224,7 +1247,12 @@ Object.assign(TRANSLATIONS.sk, {
     {
       title: "Stratené kľúče",
       text: "Za každý chýbajúci kľúč",
-      penalty: "€25.00",
+      penalty: "€100.00",
+    },
+    {
+      title: "Čistenie odtoku",
+      text: "Odstránenie upchatia odtoku",
+      penalty: "€250.00",
     },
   ],
   emergency: [
@@ -1302,7 +1330,7 @@ Object.assign(TRANSLATIONS.bg, {
     {
       title: "Пушене вътре",
       text: "Първо нарушение: предупреждение",
-      penalty: "Второ нарушение: €150.00",
+      penalty: "Второ нарушение: €325.00",
     },
     {
       title: "Закъсняло плащане след 7 дни",
@@ -1327,7 +1355,12 @@ Object.assign(TRANSLATIONS.bg, {
     {
       title: "Изгубени ключове",
       text: "За всеки липсващ ключ",
-      penalty: "€25.00",
+      penalty: "€100.00",
+    },
+    {
+      title: "Отпушване на канал",
+      text: "Отстраняване на запушване в канала",
+      penalty: "€250.00",
     },
   ],
   emergency: [
@@ -1405,7 +1438,7 @@ Object.assign(TRANSLATIONS.hu, {
     {
       title: "Dohányzás bent",
       text: "Első szabálysértés: figyelmeztetés",
-      penalty: "Második szabálysértés: €150.00",
+      penalty: "Második szabálysértés: €325.00",
     },
     {
       title: "Késedelmes fizetés 7 nap után",
@@ -1430,7 +1463,12 @@ Object.assign(TRANSLATIONS.hu, {
     {
       title: "Elveszett kulcsok",
       text: "Minden hiányzó kulcs után",
-      penalty: "€25.00",
+      penalty: "€100.00",
+    },
+    {
+      title: "Duguláselhárítás",
+      text: "Az eldugult lefolyó kitisztítása",
+      penalty: "€250.00",
     },
   ],
   emergency: [

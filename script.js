@@ -12,7 +12,7 @@ const LANGUAGE_META = [
 ];
 const ICONS = ["🚭", "🔇", "🚫", "🤝", "🧹", "🛠️", "🔥", "🚗"];
 const WASTE_ICONS = ["♻️", "🌿", "📄", "🗑️"];
-const FINE_ICONS = ["🚭", "💳", "💳", "🗑️", "🧽", "🔑"];
+const FINE_ICONS = ["🚭", "💳", "💳", "🗑️", "🧽", "🔑", "🪠"];
 const EMERGENCY_ICONS = ["⚠️", "➕", "🔥"];
 
 function t() {
