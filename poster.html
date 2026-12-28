@@ -47,7 +47,7 @@
         border-radius: 24px;
         display: flex;
         flex-direction: column;
-        gap: 2mm;
+        gap: 4mm;
       }
       .corner-accent {
         position: absolute;
@@ -107,8 +107,8 @@
       .fines-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        grid-auto-rows: minmax(25.5mm, auto);
-        gap: 2mm 3mm;
+        grid-auto-rows: minmax(28.5mm, auto);
+        gap: 3mm;
       }
       .rule-card,
       .fine-card {
@@ -145,24 +145,24 @@
       }
       .fines-title {
         margin: 0 0 1.5mm;
-        color: var(--navy);
-        font-size: 22px;
-        line-height: 1.1;
+        color: var(--text-soft);
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.25;
       }
       .fines-grid {
-        grid-auto-rows: minmax(21mm, auto);
+        grid-auto-rows: minmax(12mm, 1fr);
+        row-gap: 2mm;
       }
       .fine-card {
-        grid-template-columns: 44px minmax(0, 1fr) max-content;
-        padding-block: 1mm;
-        border-radius: 15px;
-      }
-      .fine-card .rule-text {
-        gap: 1px;
-      }
-      .fine-card .rule-main {
-        margin: 0;
+        grid-template-columns: minmax(0, 1fr) max-content;
+        padding: 0.75mm 2.5mm;
+        border-radius: 12px;
+        color: var(--navy);
         font-size: 16px;
+        font-weight: 600;
+        line-height: 1.2;
+        text-wrap: balance;
       }
       .fine-amount {
         font-size: 20px;
@@ -390,8 +390,7 @@
         .qr-section {
           padding-bottom: 12px;
         }
-        .rules-grid,
-        .fines-grid {
+        .rules-grid {
           grid-auto-rows: auto;
           gap: 12px;
         }
@@ -402,7 +401,7 @@
         }
         .fine-card {
           column-gap: 8px;
-          padding: 8px 9px;
+          padding: 6px 9px;
         }
         .fines-title {
           margin-bottom: 10px;
@@ -413,12 +412,22 @@
       }
 
       @media screen and (max-width: 700px) {
-        .rules-grid,
-        .fines-grid {
+        .rules-grid {
           grid-template-columns: minmax(0, 1fr);
         }
       }
       @media screen and (max-width: 600px) {
+        .fines-grid {
+          gap: 8px;
+        }
+        .fine-card {
+          column-gap: 4px;
+          padding: 6px;
+          font-size: clamp(13px, 3.6vw, 16px);
+        }
+        .fine-amount {
+          font-size: clamp(15px, 4.2vw, 20px);
+        }
         body {
           padding: 10px 10px 106px;
         }
@@ -543,7 +552,7 @@
           </span>
           <div class="rule-text">
             <span class="rule-main" data-i18n="smokingMain"
-              >No smoking inside</span
+              >No smoking indoors</span
             >
             <span class="rule-translation" data-i18n="smoking_ro"
               >RO: Fumatul în interior este interzis
@@ -567,16 +576,16 @@
           </span>
           <div class="rule-text">
             <span class="rule-main" data-i18n="quietMain"
-              >Quiet hours 22:00–07:00</span
+              >Quiet hours: 22:00–07:00</span
             >
             <span class="rule-translation" data-i18n="quiet_ro"
-              >RO: Ore de liniște 22:00–07:00</span
+              >RO: Ore de liniște: 22:00–07:00</span
             >
             <span class="rule-translation" data-i18n="quiet_pl"
-              >PL: Cisza nocna 22:00–07:00</span
+              >PL: Cisza nocna: 22:00–07:00</span
             >
             <span class="rule-translation" data-i18n="quiet_sk"
-              >SK: Nočný pokoj 22:00–07:00</span
+              >SK: Nočný pokoj: 22:00–07:00</span
             >
           </div>
         </div>
@@ -637,10 +646,10 @@
           </span>
           <div class="rule-text">
             <span class="rule-main" data-i18n="wasteMain"
-              >Sort your waste correctly</span
+              >Sort waste correctly</span
             >
             <span class="rule-translation" data-i18n="waste_ro"
-              >RO: Sortați corect deșeurile
+              >RO: Sortați deșeurile corect
             </span>
             <span class="rule-translation" data-i18n="waste_pl"
               >PL: Segreguj odpady prawidłowo</span
@@ -661,7 +670,7 @@
           </span>
           <div class="rule-text">
             <span class="rule-main" data-i18n="emergencyMain"
-              >Emergency: call 112</span
+              >In an emergency, call 112</span
             >
             <span class="rule-translation" data-i18n="emergency_ro"
               >RO: În caz de urgență, sunați la 112</span
@@ -676,68 +685,23 @@
         </div>
       </section>
 
-      <section class="fines" aria-labelledby="fines-title">
-        <h2 class="fines-title" id="fines-title" data-i18n="finesTitle">Fines</h2>
+      <section class="fines" lang="en" translate="no" aria-labelledby="fines-title">
+        <h2 class="fines-title" id="fines-title">Additional charges</h2>
         <div class="fines-grid">
           <div class="fine-card">
-            <span class="icon" aria-hidden="true">
-              <svg viewBox="0 0 80 80">
-                <rect width="80" height="80" rx="26" fill="#FEF5E5" />
-                <g fill="none" stroke="#C3832F" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M37 39a13 13 0 1 1 8 8L34 58H22V47Z" />
-                  <circle cx="52" cy="28" r="3" />
-                  <path d="M30 58v-8h-8" />
-                </g>
-              </svg>
-            </span>
-            <div class="rule-text">
-              <span class="rule-main" data-i18n="keysFine">Lost keys</span>
-              <span class="rule-translation" data-i18n="keysFine_ro">RO: Chei pierdute</span>
-              <span class="rule-translation" data-i18n="keysFine_pl">PL: Zgubione klucze</span>
-              <span class="rule-translation" data-i18n="keysFine_sk">SK: Stratené kľúče</span>
-            </div>
+            <span>Lost keys</span>
             <strong class="fine-amount">€100</strong>
           </div>
           <div class="fine-card">
-            <span class="icon" aria-hidden="true">
-              <svg viewBox="0 0 80 80"><use href="#smoking-icon" /></svg>
-            </span>
-            <div class="rule-text">
-              <span class="rule-main" data-i18n="smokingFine">Smoking inside</span>
-              <span class="rule-translation" data-i18n="smokingFine_ro">RO: Fumatul în interior</span>
-              <span class="rule-translation" data-i18n="smokingFine_pl">PL: Palenie wewnątrz</span>
-              <span class="rule-translation" data-i18n="smokingFine_sk">SK: Fajčenie vo vnútri</span>
-            </div>
+            <span>Cleaning after smoking</span>
             <strong class="fine-amount">€325</strong>
           </div>
           <div class="fine-card">
-            <span class="icon" aria-hidden="true">
-              <svg viewBox="0 0 80 80"><use href="#waste-icon" /></svg>
-            </span>
-            <div class="rule-text">
-              <span class="rule-main" data-i18n="wasteFine">Waste removal</span>
-              <span class="rule-translation" data-i18n="wasteFine_ro">RO: Evacuarea deșeurilor</span>
-              <span class="rule-translation" data-i18n="wasteFine_pl">PL: Wywóz odpadów</span>
-              <span class="rule-translation" data-i18n="wasteFine_sk">SK: Odvoz odpadu</span>
-            </div>
+            <span>Waste removal</span>
             <strong class="fine-amount">€300</strong>
           </div>
           <div class="fine-card">
-            <span class="icon" aria-hidden="true">
-              <svg viewBox="0 0 80 80">
-                <rect width="80" height="80" rx="26" fill="#E4F8FD" />
-                <g fill="none" stroke="#006D95" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M36 40V22a4 4 0 0 1 8 0v18M24 54a16 14 0 0 1 32 0" />
-                  <rect x="20" y="54" width="40" height="7" rx="3" />
-                </g>
-              </svg>
-            </span>
-            <div class="rule-text">
-              <span class="rule-main" data-i18n="drainFine">Drain unblocking</span>
-              <span class="rule-translation" data-i18n="drainFine_ro">RO: Desfundarea scurgerii</span>
-              <span class="rule-translation" data-i18n="drainFine_pl">PL: Udrażnianie odpływu</span>
-              <span class="rule-translation" data-i18n="drainFine_sk">SK: Čistenie odtoku</span>
-            </div>
+            <span>Drain &amp; toilet unblocking</span>
             <strong class="fine-amount">€250</strong>
           </div>
         </div>
@@ -884,34 +848,19 @@
       </button>
     </div>
     <script>
-      const fineTranslations = {
-        keysFine_ro: "RO: Chei pierdute",
-        keysFine_pl: "PL: Zgubione klucze",
-        keysFine_sk: "SK: Stratené kľúče",
-        smokingFine_ro: "RO: Fumatul în interior",
-        smokingFine_pl: "PL: Palenie wewnątrz",
-        smokingFine_sk: "SK: Fajčenie vo vnútri",
-        wasteFine_ro: "RO: Evacuarea deșeurilor",
-        wasteFine_pl: "PL: Wywóz odpadów",
-        wasteFine_sk: "SK: Odvoz odpadu",
-        drainFine_ro: "RO: Desfundarea scurgerii",
-        drainFine_pl: "PL: Udrażnianie odpływu",
-        drainFine_sk: "SK: Čistenie odtoku",
-      };
-
       const POSTER_TRANSLATIONS = {
         en: {
           title: "House Rules",
           subtitle:
             "Please follow the main house rules below. Scan the QR code to read the complete rules in your own language.",
-          smokingMain: "No smoking inside",
-          smoking_pl: "PL: Zakaz palenia w środku",
+          smokingMain: "No smoking indoors",
+          smoking_pl: "PL: Zakaz palenia wewnątrz",
           smoking_ro: "RO: Fumatul în interior este interzis",
-          smoking_uk: "UA: Не палити всередині",
-          quietMain: "Quiet hours 22:00–07:00",
-          quiet_pl: "PL: Cisza nocna 22:00–07:00",
-          quiet_ro: "RO: Ore de liniște 22:00–07:00",
-          quiet_uk: "UA: Тиша з 22:00 до 07:00",
+          smoking_uk: "UA: Не палити в приміщенні",
+          quietMain: "Quiet hours: 22:00–07:00",
+          quiet_pl: "PL: Cisza nocna: 22:00–07:00",
+          quiet_ro: "RO: Ore de liniște: 22:00–07:00",
+          quiet_uk: "UA: Час тиші: 22:00–07:00",
           drugsMain: "No drugs or weapons",
           drugs_pl: "PL: Zakaz narkotyków i broni",
           drugs_ro: "RO: Fără droguri sau arme",
@@ -920,20 +869,14 @@
           clean_pl: "PL: Utrzymuj dom w czystości",
           clean_ro: "RO: Păstrați casa curată",
           clean_uk: "UA: Підтримуйте чистоту в будинку",
-          wasteMain: "Sort your waste correctly",
+          wasteMain: "Sort waste correctly",
           waste_pl: "PL: Segreguj odpady prawidłowo",
           waste_ro: "RO: Sortați deșeurile corect",
           waste_uk: "UA: Сортуйте сміття правильно",
-          emergencyMain: "Emergency: call 112",
-          emergency_pl: "PL: W nagłym wypadku dzwoń 112",
-          emergency_ro: "RO: Urgență: sunați la 112",
-          emergency_uk: "UA: У разі небезпеки телефонуйте 112",
-          finesTitle: "Fines",
-          keysFine: "Lost keys",
-          smokingFine: "Smoking inside",
-          wasteFine: "Waste removal",
-          drainFine: "Drain unblocking",
-          ...fineTranslations,
+          emergencyMain: "In an emergency, call 112",
+          emergency_pl: "PL: W nagłym wypadku dzwoń pod 112",
+          emergency_ro: "RO: În caz de urgență, sunați la 112",
+          emergency_uk: "UA: У разі надзвичайної ситуації телефонуйте 112",
           scanTitle: "Scan to read the full house rules",
           scanText:
             "The website opens directly with the complete rules. Choose your language at the top of the page.",
@@ -950,13 +893,13 @@
           subtitle:
             "Volg de belangrijkste huisregels hieronder. Scan de QR-code om de volledige regels in uw eigen taal te lezen.",
           smokingMain: "Binnen roken is verboden",
-          smoking_pl: "PL: Zakaz palenia w środku",
+          smoking_pl: "PL: Zakaz palenia wewnątrz",
           smoking_ro: "RO: Fumatul în interior este interzis",
-          smoking_uk: "UA: Не палити всередині",
-          quietMain: "Nachtrust 22:00–07:00",
-          quiet_pl: "PL: Cisza nocna 22:00–07:00",
-          quiet_ro: "RO: Ore de liniște 22:00–07:00",
-          quiet_uk: "UA: Тиша з 22:00 до 07:00",
+          smoking_uk: "UA: Не палити в приміщенні",
+          quietMain: "Nachtrust: 22:00–07:00",
+          quiet_pl: "PL: Cisza nocna: 22:00–07:00",
+          quiet_ro: "RO: Ore de liniște: 22:00–07:00",
+          quiet_uk: "UA: Час тиші: 22:00–07:00",
           drugsMain: "Geen drugs of wapens",
           drugs_pl: "PL: Zakaz narkotyków i broni",
           drugs_ro: "RO: Fără droguri sau arme",
@@ -969,16 +912,10 @@
           waste_pl: "PL: Segreguj odpady prawidłowo",
           waste_ro: "RO: Sortați deșeurile corect",
           waste_uk: "UA: Сортуйте сміття правильно",
-          emergencyMain: "Noodgeval: bel 112",
-          emergency_pl: "PL: W nagłym wypadku dzwoń 112",
-          emergency_ro: "RO: Urgență: sunați la 112",
-          emergency_uk: "UA: У разі небезпеки телефонуйте 112",
-          finesTitle: "Boetes",
-          keysFine: "Verloren sleutels",
-          smokingFine: "Binnen roken",
-          wasteFine: "Afvalverwijdering",
-          drainFine: "Afvoer ontstoppen",
-          ...fineTranslations,
+          emergencyMain: "Bel in geval van nood 112",
+          emergency_pl: "PL: W nagłym wypadku dzwoń pod 112",
+          emergency_ro: "RO: În caz de urgență, sunați la 112",
+          emergency_uk: "UA: У разі надзвичайної ситуації телефонуйте 112",
           scanTitle: "Scan voor de volledige huisregels",
           scanText:
             "De website opent direct met alle regels. Kies bovenaan de pagina uw taal.",

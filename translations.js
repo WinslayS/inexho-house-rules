@@ -89,7 +89,7 @@ const BASE = {
     ],
     fines: [
       {
-        title: "Smoking inside",
+        title: "Cleaning after smoking",
         text: "First violation: warning",
         penalty: "Second violation: €325.00",
       },
@@ -109,12 +109,12 @@ const BASE = {
         penalty: "Second violation: €150.00",
       },
       {
-        title: "Excessive cleaning or waste removal",
+        title: "Waste removal",
         text: "If extra work is required",
         penalty: "€300.00",
       },
       { title: "Lost keys", text: "Per missing key", penalty: "€100.00" },
-      { title: "Drain unblocking", text: "Clearing a blocked drain", penalty: "€250.00" },
+      { title: "Drain & toilet unblocking", text: "Clearing a blocked drain", penalty: "€250.00" },
     ],
     emergency: [
       {
@@ -585,13 +585,13 @@ const TRANSLATIONS = {
     { title: "Restafval", text: "Alleen restafval" },
   ],
   fines: [
-    { title: "Binnen roken", text: "Eerste overtreding: waarschuwing", penalty: "Tweede overtreding: €325,00" },
+    { title: "Schoonmaak na het roken", text: "Eerste overtreding: waarschuwing", penalty: "Tweede overtreding: €325,00" },
     { title: "Betaling 7 dagen te laat", text: "Extra kosten", penalty: "5% van het huurbedrag" },
     { title: "Betaling 14 dagen te laat", text: "Extra kosten", penalty: "10% van het huurbedrag" },
     { title: "Afval buiten", text: "Eerste overtreding: waarschuwing", penalty: "Tweede overtreding: €150,00" },
-    { title: "Extra schoonmaak of afvalverwijdering", text: "Wanneer extra werkzaamheden nodig zijn", penalty: "€300,00" },
+    { title: "Afvalverwijdering", text: "Wanneer extra werkzaamheden nodig zijn", penalty: "€300,00" },
     { title: "Verloren sleutels", text: "Per ontbrekende sleutel", penalty: "€100,00" },
-    { title: "Afvoer ontstoppen", text: "Een verstopping in de afvoer verhelpen", penalty: "€250,00" },
+    { title: "Afvoer en toilet ontstoppen", text: "Een verstopping in de afvoer verhelpen", penalty: "€250,00" },
   ],
   emergency: [
     {
@@ -703,13 +703,13 @@ const TRANSLATIONS = {
     { title: "Restmüll", text: "Nur Restmüll" },
   ],
   fines: [
-    { title: "Rauchen in der Unterkunft", text: "Erster Verstoß: Verwarnung", penalty: "Zweiter Verstoß: 325,00 €" },
+    { title: "Reinigung nach dem Rauchen", text: "Erster Verstoß: Verwarnung", penalty: "Zweiter Verstoß: 325,00 €" },
     { title: "Zahlung 7 Tage überfällig", text: "Zusätzliche Gebühr", penalty: "5 % des Mietbetrags" },
     { title: "Zahlung 14 Tage überfällig", text: "Zusätzliche Gebühr", penalty: "10 % des Mietbetrags" },
     { title: "Abfall im Außenbereich", text: "Erster Verstoß: Verwarnung", penalty: "Zweiter Verstoß: 150,00 €" },
-    { title: "Zusätzliche Reinigung oder Abfallentsorgung", text: "Wenn zusätzliche Arbeiten erforderlich sind", penalty: "300,00 €" },
+    { title: "Abfallentsorgung", text: "Wenn zusätzliche Arbeiten erforderlich sind", penalty: "300,00 €" },
     { title: "Verlorene Schlüssel", text: "Pro fehlendem Schlüssel", penalty: "100,00 €" },
-    { title: "Abflussreinigung", text: "Beseitigung einer Verstopfung", penalty: "250,00 €" },
+    { title: "Beseitigung von Verstopfungen in Abfluss und Toilette", text: "Beseitigung einer Verstopfung", penalty: "250,00 €" },
   ],
   emergency: [
     {
@@ -788,7 +788,7 @@ Object.assign(TRANSLATIONS.pl, {
   ],
   fines: [
     {
-      title: "Palenie wewnątrz",
+      title: "Sprzątanie po paleniu",
       text: "Pierwsze naruszenie: ostrzeżenie",
       penalty: "Drugie naruszenie: €325.00",
     },
@@ -808,7 +808,7 @@ Object.assign(TRANSLATIONS.pl, {
       penalty: "Drugie naruszenie: €150.00",
     },
     {
-      title: "Nadmierne sprzątanie lub usuwanie odpadów",
+      title: "Wywóz odpadów",
       text: "Jeśli wymagana jest dodatkowa praca",
       penalty: "€300.00",
     },
@@ -818,7 +818,7 @@ Object.assign(TRANSLATIONS.pl, {
       penalty: "€100.00",
     },
     {
-      title: "Udrażnianie odpływu",
+      title: "Udrażnianie odpływu i toalety",
       text: "Usunięcie zatoru w odpływie",
       penalty: "€250.00",
     },
@@ -896,7 +896,7 @@ Object.assign(TRANSLATIONS.ro, {
   ],
   fines: [
     {
-      title: "Fumat în interior",
+      title: "Curățenie după fumat",
       text: "Prima abatere: avertisment",
       penalty: "A doua abatere: €325.00",
     },
@@ -916,7 +916,7 @@ Object.assign(TRANSLATIONS.ro, {
       penalty: "A doua abatere: €150.00",
     },
     {
-      title: "Curățenie excesivă sau ridicare deșeuri",
+      title: "Evacuarea deșeurilor",
       text: "Dacă este necesară muncă suplimentară",
       penalty: "€300.00",
     },
@@ -926,7 +926,7 @@ Object.assign(TRANSLATIONS.ro, {
       penalty: "€100.00",
     },
     {
-      title: "Desfundarea scurgerii",
+      title: "Desfundarea scurgerii și a toaletei",
       text: "Îndepărtarea unui blocaj din conducta de scurgere",
       penalty: "€250.00",
     },
@@ -1004,7 +1004,7 @@ Object.assign(TRANSLATIONS.uk, {
   ],
   fines: [
     {
-      title: "Куріння всередині",
+      title: "Прибирання після куріння",
       text: "Перше порушення: попередження",
       penalty: "Друге порушення: €325.00",
     },
@@ -1024,7 +1024,7 @@ Object.assign(TRANSLATIONS.uk, {
       penalty: "Друге порушення: €150.00",
     },
     {
-      title: "Надмірне прибирання або вивезення сміття",
+      title: "Вивезення сміття",
       text: "Якщо потрібна додаткова робота",
       penalty: "€300.00",
     },
@@ -1034,7 +1034,7 @@ Object.assign(TRANSLATIONS.uk, {
       penalty: "€100.00",
     },
     {
-      title: "Прочищення каналізації",
+      title: "Прочищення зливу й унітаза",
       text: "Усунення засмічення у зливній трубі",
       penalty: "€250.00",
     },
@@ -1112,7 +1112,7 @@ Object.assign(TRANSLATIONS.lt, {
   ],
   fines: [
     {
-      title: "Rūkymas viduje",
+      title: "Valymas po rūkymo",
       text: "Pirmas pažeidimas: įspėjimas",
       penalty: "Antras pažeidimas: €325.00",
     },
@@ -1132,7 +1132,7 @@ Object.assign(TRANSLATIONS.lt, {
       penalty: "Antras pažeidimas: €150.00",
     },
     {
-      title: "Papildomas valymas ar atliekų išvežimas",
+      title: "Atliekų išvežimas",
       text: "Jei reikalingas papildomas darbas",
       penalty: "€300.00",
     },
@@ -1142,7 +1142,7 @@ Object.assign(TRANSLATIONS.lt, {
       penalty: "€100.00",
     },
     {
-      title: "Nuotekų vamzdžių atkimšimas",
+      title: "Nuotekų vamzdžių ir klozeto atkimšimas",
       text: "Kamščio pašalinimas iš nuotekų vamzdžio",
       penalty: "€250.00",
     },
@@ -1220,7 +1220,7 @@ Object.assign(TRANSLATIONS.sk, {
   ],
   fines: [
     {
-      title: "Fajčenie vo vnútri",
+      title: "Upratovanie po fajčení",
       text: "Prvé porušenie: upozornenie",
       penalty: "Druhé porušenie: €325.00",
     },
@@ -1240,7 +1240,7 @@ Object.assign(TRANSLATIONS.sk, {
       penalty: "Druhé porušenie: €150.00",
     },
     {
-      title: "Nadmerné upratovanie alebo odvoz odpadu",
+      title: "Odvoz odpadu",
       text: "Ak je potrebná dodatočná práca",
       penalty: "€300.00",
     },
@@ -1250,7 +1250,7 @@ Object.assign(TRANSLATIONS.sk, {
       penalty: "€100.00",
     },
     {
-      title: "Čistenie odtoku",
+      title: "Uvoľnenie upchatého odtoku a toalety",
       text: "Odstránenie upchatia odtoku",
       penalty: "€250.00",
     },
@@ -1328,7 +1328,7 @@ Object.assign(TRANSLATIONS.bg, {
   ],
   fines: [
     {
-      title: "Пушене вътре",
+      title: "Почистване след пушене",
       text: "Първо нарушение: предупреждение",
       penalty: "Второ нарушение: €325.00",
     },
@@ -1348,7 +1348,7 @@ Object.assign(TRANSLATIONS.bg, {
       penalty: "Второ нарушение: €150.00",
     },
     {
-      title: "Прекомерно почистване или извозване на отпадъци",
+      title: "Извозване на отпадъци",
       text: "Ако е необходима допълнителна работа",
       penalty: "€300.00",
     },
@@ -1358,7 +1358,7 @@ Object.assign(TRANSLATIONS.bg, {
       penalty: "€100.00",
     },
     {
-      title: "Отпушване на канал",
+      title: "Отпушване на канал и тоалетна",
       text: "Отстраняване на запушване в канала",
       penalty: "€250.00",
     },
@@ -1436,7 +1436,7 @@ Object.assign(TRANSLATIONS.hu, {
   ],
   fines: [
     {
-      title: "Dohányzás bent",
+      title: "Takarítás dohányzás után",
       text: "Első szabálysértés: figyelmeztetés",
       penalty: "Második szabálysértés: €325.00",
     },
@@ -1456,7 +1456,7 @@ Object.assign(TRANSLATIONS.hu, {
       penalty: "Második szabálysértés: €150.00",
     },
     {
-      title: "Túlzott takarítás vagy hulladékelszállítás",
+      title: "Hulladékelszállítás",
       text: "Ha extra munka szükséges",
       penalty: "€300.00",
     },
@@ -1466,7 +1466,7 @@ Object.assign(TRANSLATIONS.hu, {
       penalty: "€100.00",
     },
     {
-      title: "Duguláselhárítás",
+      title: "Lefolyó- és WC-dugulás elhárítása",
       text: "Az eldugult lefolyó kitisztítása",
       penalty: "€250.00",
     },
