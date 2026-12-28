@@ -71,9 +71,9 @@
         padding-bottom: 1.5mm;
       }
       .qr-section {
-        /* Center the dividers in the existing 4mm gaps. */
-        margin-block: -2mm;
-        padding-block: 2mm;
+        /* Lower only the top divider within the existing gap. */
+        margin-block: calc(1px - 2mm) -2mm;
+        padding-block: calc(2mm - 1px) 2mm;
         border-top: var(--divider);
       }
       .logo-frame,
@@ -153,9 +153,9 @@
       .fines-title {
         margin: 0 0 1.5mm;
         color: var(--text-soft);
-        font-size: 14px;
-        font-weight: 600;
-        line-height: 1.25;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 17.5px;
       }
       .fines-grid {
         grid-auto-rows: minmax(12mm, 1fr);
@@ -165,14 +165,14 @@
         grid-template-columns: minmax(0, 1fr) max-content;
         padding: 0.75mm 2.5mm;
         border-radius: 12px;
-        color: var(--text-soft);
-        font-size: 16px;
-        font-weight: 400;
+        color: var(--ink);
+        font-size: 15px;
+        font-weight: 500;
         line-height: 1.2;
         text-wrap: balance;
       }
       .fine-amount {
-        font-size: 17px;
+        font-size: 15px;
         font-weight: 400;
         color: #AD7373;
         white-space: nowrap;
@@ -395,8 +395,8 @@
           column-gap: 24px;
         }
         .qr-section {
-          margin-block: 0;
-          padding-block: 12px;
+          margin-block: 1px 0;
+          padding-block: 11px 12px;
         }
         .rules-grid {
           grid-auto-rows: auto;
@@ -433,8 +433,8 @@
           padding: 6px;
           font-size: clamp(13px, 3.6vw, 16px);
         }
-        .fine-amount {
-          font-size: clamp(15px, 4.2vw, 17px);
+        .fine-card span {
+          font-size: min(1em, 15px);
         }
         body {
           padding: 10px 10px 106px;
@@ -704,23 +704,23 @@
         </div>
       </section>
 
-      <section class="fines" lang="en" translate="no" aria-labelledby="fines-title">
-        <h2 class="fines-title" id="fines-title">Additional charges</h2>
+      <section class="fines" aria-labelledby="fines-title">
+        <h2 class="fines-title" id="fines-title" data-i18n="finesTitle">Additional charges</h2>
         <div class="fines-grid">
           <div class="fine-card">
-            <span>Lost keys</span>
+            <span data-i18n="keysFine">Lost keys</span>
             <strong class="fine-amount">€100</strong>
           </div>
           <div class="fine-card">
-            <span>Cleaning after smoking</span>
+            <span data-i18n="smokingFine">Cleaning after smoking</span>
             <strong class="fine-amount">€325</strong>
           </div>
           <div class="fine-card">
-            <span>Waste removal</span>
+            <span data-i18n="wasteFine">Waste removal</span>
             <strong class="fine-amount">€300</strong>
           </div>
           <div class="fine-card">
-            <span>Drain &amp; toilet unblocking</span>
+            <span data-i18n="drainFine">Drain &amp; toilet unblocking</span>
             <strong class="fine-amount">€250</strong>
           </div>
         </div>
@@ -896,6 +896,11 @@
           emergency_pl: "PL: W nagłym wypadku dzwoń pod 112",
           emergency_ro: "RO: În caz de urgență, sunați la 112",
           emergency_uk: "UA: У разі надзвичайної ситуації телефонуйте 112",
+          finesTitle: "Additional charges",
+          keysFine: "Lost keys",
+          smokingFine: "Cleaning after smoking",
+          wasteFine: "Waste removal",
+          drainFine: "Drain & toilet unblocking",
           scanTitle: "Scan to read the full house rules",
           scanText:
             "The website opens directly with the complete rules. Choose your language at the top of the page.",
@@ -935,6 +940,11 @@
           emergency_pl: "PL: W nagłym wypadku dzwoń pod 112",
           emergency_ro: "RO: În caz de urgență, sunați la 112",
           emergency_uk: "UA: У разі надзвичайної ситуації телефонуйте 112",
+          finesTitle: "Bijkomende kosten",
+          keysFine: "Verloren sleutels",
+          smokingFine: "Schoonmaak na roken",
+          wasteFine: "Afval\u00adverwijdering",
+          drainFine: "Afvoer/toilet ontstoppen",
           scanTitle: "Scan voor de volledige huisregels",
           scanText:
             "De website opent direct met alle regels. Kies bovenaan de pagina uw taal.",
