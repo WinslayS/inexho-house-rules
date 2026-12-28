@@ -13,6 +13,7 @@
         --ink: #12364a;
         --page-bg: #e6edf1;
         --line: #dde4e8;
+        --divider: 1.2px solid var(--line);
         --white: #ffffff;
 
         --text-soft: #57707d;
@@ -64,10 +65,16 @@
         grid-template-columns: 80mm minmax(0, 1fr);
         column-gap: 7mm;
         align-items: center;
-        border-bottom: 1.2px solid var(--line);
+        border-bottom: var(--divider);
       }
       .header {
         padding-bottom: 1.5mm;
+      }
+      .qr-section {
+        /* Center the dividers in the existing 4mm gaps. */
+        margin-block: -2mm;
+        padding-block: 2mm;
+        border-top: var(--divider);
       }
       .logo-frame,
       .qr-box {
@@ -158,16 +165,16 @@
         grid-template-columns: minmax(0, 1fr) max-content;
         padding: 0.75mm 2.5mm;
         border-radius: 12px;
-        color: var(--navy);
+        color: var(--text-soft);
         font-size: 16px;
-        font-weight: 600;
+        font-weight: 400;
         line-height: 1.2;
         text-wrap: balance;
       }
       .fine-amount {
-        font-size: 20px;
-        font-weight: 700;
-        color: #a23e42;
+        font-size: 17px;
+        font-weight: 400;
+        color: #AD7373;
         white-space: nowrap;
       }
       .qr-box {
@@ -388,7 +395,8 @@
           column-gap: 24px;
         }
         .qr-section {
-          padding-bottom: 12px;
+          margin-block: 0;
+          padding-block: 12px;
         }
         .rules-grid {
           grid-auto-rows: auto;
@@ -426,7 +434,7 @@
           font-size: clamp(13px, 3.6vw, 16px);
         }
         .fine-amount {
-          font-size: clamp(15px, 4.2vw, 20px);
+          font-size: clamp(15px, 4.2vw, 17px);
         }
         body {
           padding: 10px 10px 106px;
@@ -497,6 +505,17 @@
         .print-btn {
           padding: 11px 15px;
           font-size: 13px;
+        }
+      }
+      /* Keep the original card heights when lighter labels wrap less. */
+      @media screen and (max-width: 559px) {
+        .fine-card {
+          min-height: calc(2lh + 14px);
+        }
+      }
+      @media screen and (max-width: 329px) {
+        .fine-card {
+          min-height: calc(3lh + 14px);
         }
       }
       @page {
